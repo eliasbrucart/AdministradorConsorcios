@@ -4,10 +4,7 @@ import DAO.DAOUnidad;
 import entidades.Administradora;
 import entidades.Edificio;
 import entidades.Unidad;
-import service.ServiceAdministradora;
-import service.ServiceEdificio;
-import service.ServiceException;
-import service.ServiceUnidad;
+import service.*;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -40,6 +37,7 @@ public class PanelEdificio extends JPanel{
         ServiceEdificio serviceEdificio = new ServiceEdificio();
         ServiceAdministradora serviceAdministradora = new ServiceAdministradora();
         Administradora administradora = new Administradora();
+        ServiceGestion serviceGestion = new ServiceGestion();
         //Edificio edificio = null;
         //ArrayList<Edificio> edificiosConsultados = new ArrayList<>();
         try{
@@ -215,6 +213,7 @@ public class PanelEdificio extends JPanel{
 
         JPanel gestionarEdificio = new JPanel(new GridLayout(10, 10,8,8));
         JTextField idEdificioGestion = new JTextField(10);
+        idEdificioGestion.setEditable(false);
         JTextField expensasOrdinarias = new JTextField(10);
         JTextField expensasExtraordinarias = new JTextField(10);
         JTextField sueldoEmpleado = new JTextField(10);
@@ -236,6 +235,7 @@ public class PanelEdificio extends JPanel{
         //editar gestionar panel
         JPanel editarGestionPanel = new JPanel(new GridLayout(10, 10,8,8));
         JTextField idEdificioEditarGestion = new JTextField(10);
+        idEdificioEditarGestion.setEditable(false);
         JTextField editarExpensasOrdinarias = new JTextField(10);
         JTextField editarExpensasExtraordinarias = new JTextField(10);
         JTextField editarSueldoEmpleado = new JTextField(10);
@@ -256,6 +256,7 @@ public class PanelEdificio extends JPanel{
         //elimiar gestionar panel
         JPanel eliminarGestionPanel = new JPanel(new GridLayout(10, 10,8,8));
         JTextField idEdificioEliminarGestion = new JTextField(10);
+        idEdificioEliminarGestion.setEditable(false);
         JTextField eliminarExpensasOrdinarias = new JTextField(10);
         JTextField eliminarExpensasExtraordinarias = new JTextField(10);
         JTextField eliminarSueldoEmpleado = new JTextField(10);
@@ -311,6 +312,10 @@ public class PanelEdificio extends JPanel{
                     }catch(ServiceException d){
                         throw new RuntimeException(d);
                     }
+
+                    idEdificioGestion.setText(String.valueOf(idSeleccionado));
+                    idEdificioEditarGestion.setText(String.valueOf(idSeleccionado));
+                    idEdificioEliminarGestion.setText(String.valueOf(idSeleccionado));
 
                     //panelUnidades.actualizarPanelMostrarUnidades();
                 }
@@ -386,6 +391,9 @@ public class PanelEdificio extends JPanel{
                         JOptionPane.OK_CANCEL_OPTION,
                         JOptionPane.PLAIN_MESSAGE
                 );
+
+
+                //idEdificioGestion.setText(String.valueOf(idSeleccionado));
             }
         });
 
