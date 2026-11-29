@@ -392,8 +392,29 @@ public class PanelEdificio extends JPanel{
                         JOptionPane.PLAIN_MESSAGE
                 );
 
+                try{
+                    int idEdificioAgregarGestion = Integer.parseInt(idEdificioGestion.getText());
+                    float expensasOrdinariasAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
+                    float expensasExtraordinariasAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
+                    float sueldoEmpleadoAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
+                    float gastosMantenimientoAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
 
-                //idEdificioGestion.setText(String.valueOf(idSeleccionado));
+                    Object[] data = new Object[5];
+                    data[0] = idEdificioAgregarGestion;
+                    data[1] = expensasOrdinariasAgregarGestion;
+                    data[2] = expensasExtraordinariasAgregarGestion;
+                    data[3] = sueldoEmpleadoAgregarGestion;
+                    data[4] = gastosMantenimientoAgregarGestion;
+
+                    serviceGestion.agregarGestion(data);
+
+                } catch (ServiceException d) {
+                    JOptionPane.showMessageDialog(
+                            PanelEdificio.this,
+                            "Error al agregar la gestion" + d.getMessage()
+                    );
+                }
+
             }
         });
 

@@ -37,9 +37,21 @@ public class ServiceGestion {
         try{
             Gestion gestion = new Gestion();
             gestion.setIdEdificio((Integer) data[0]);
-            gestion.setEntradas((float)data[1]);
-            gestion.setSalidas((float) data[2]);
-            gestion.setLiquidacionExpensas((float)data[3]);
+            float expensasOrdinarias = (Float)data[1];
+            float expensasExtraordinarias = (Float)data[2];
+            float sueldoEmpleado = (Float)data[3];
+            float gastosMantenimiento = (Float)data[4];
+
+            float entradasEdificio = expensasOrdinarias + expensasExtraordinarias;
+            gestion.setEntradas((float)entradasEdificio);
+
+            float salidasEdificio = sueldoEmpleado + gastosMantenimiento;
+            gestion.setSalidas((float) salidasEdificio);
+
+            float liquidacionTotal = entradasEdificio - salidasEdificio;
+            gestion.setLiquidacionExpensas((float) liquidacionTotal);
+
+            //gestion.setLiquidacionExpensas((float)data[3]);
             daoGestion.agregar(gestion);
             //daoEdificio.agregar(edificio);
         }catch (DaoException e){
