@@ -30,12 +30,16 @@ public class DAOGestion implements IDAO<Gestion> {
             System.out.println("no hay driver");
             connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
             System.out.println("se conecto");
-            preparedStatement = connection.prepareStatement("INSERT INTO GESTION (ID_EDIFICIO, ENTRADAS, SALIDAS, LIQUIDACION_EXPENSAS) VALUES(?,?,?,?)");
+            preparedStatement = connection.prepareStatement("INSERT INTO GESTION (ID_EDIFICIO, ENTRADAS, SALIDAS, LIQUIDACION_EXPENSAS, EXPENSAS_ORDINARIAS, EXPENSAS_EXTRAORDINARIAS, SUELDO_EMPLEADO, GASTOS_MANTENIMIENTO) VALUES(?,?,?,?,?,?,?,?)");
             //preparedStatement.setInt(1, 4); //harcoded
             preparedStatement.setInt(1, elemento.getIdEdificio());
             preparedStatement.setFloat(2, elemento.getEntradas());
             preparedStatement.setFloat(3, elemento.getSalidas());
             preparedStatement.setFloat(4, elemento.getLiquidacionExpensas());
+            preparedStatement.setFloat(5, elemento.getExpensasOrdinarias());
+            preparedStatement.setFloat(6, elemento.getExpensasExtraordinarias());
+            preparedStatement.setFloat(7, elemento.getSueldoEmpleado());
+            preparedStatement.setFloat(8, elemento.getGastosMantenimiento());
 
             preparedStatement.executeUpdate();
 
@@ -71,11 +75,15 @@ public class DAOGestion implements IDAO<Gestion> {
             System.out.println("no hay driver");
             connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
             System.out.println("se conecto");
-            preparedStatement = connection.prepareStatement("UPDATE GESTION SET ENTRADAS = ?, SALIDAS = ?, LIQUIDACION_EXPENSAS = ? WHERE id_edificio = ?");
+            preparedStatement = connection.prepareStatement("UPDATE GESTION SET ENTRADAS = ?, SALIDAS = ?, LIQUIDACION_EXPENSAS = ?, EXPENSAS_ORDINARIAS = ?, EXPENSAS_EXTRAORDINARIAS = ?, SUELDO_EMPLEADO = ?, GASTOS_MANTENIMIENTO = ? WHERE id_edificio = ?");
             preparedStatement.setFloat(1, elemento.getEntradas());
             preparedStatement.setFloat(2, elemento.getSalidas());
             preparedStatement.setFloat(3, elemento.getLiquidacionExpensas());
-            preparedStatement.setInt(4, elemento.getIdEdificio());
+            preparedStatement.setFloat(4, elemento.getExpensasOrdinarias());
+            preparedStatement.setFloat(5, elemento.getExpensasExtraordinarias());
+            preparedStatement.setFloat(6, elemento.getSueldoEmpleado());
+            preparedStatement.setFloat(7, elemento.getGastosMantenimiento());
+            preparedStatement.setInt(8, elemento.getIdEdificio());
             preparedStatement.executeUpdate();
             //int filasAfectadas = preparedStatement.executeUpdate();
         }catch (ClassNotFoundException | SQLException e){
@@ -94,7 +102,7 @@ public class DAOGestion implements IDAO<Gestion> {
             System.out.println("no hay driver"); //quitar luego
             connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
             System.out.println("se conecto"); //quitar luego
-            preparedStatement = connection.prepareStatement("SELECT * FROM GESTION WHERE id=?");
+            preparedStatement = connection.prepareStatement("SELECT * FROM GESTION WHERE id_edificio=?");
 
             preparedStatement.setInt(1,id);
             ResultSet rs=preparedStatement.executeQuery();
@@ -104,6 +112,10 @@ public class DAOGestion implements IDAO<Gestion> {
                 float entradas=(rs.getFloat("entradas"));
                 float salidas=(rs.getFloat("salidas"));
                 float liquidacionExpensas=(rs.getFloat("liquidacion_expensas"));
+                float expensasOrdinarias=(rs.getFloat("expensas_ordinarias"));
+                float expensasExtraOrdinarias=(rs.getFloat("expensas_extraordinarias"));
+                float sueldoEmpleado=(rs.getFloat("sueldo_empleado"));
+                float gastosMantenimiento=(rs.getFloat("gastos_mantenimiento"));
                 //long telefono = (rs.getLong("telefono"));
                 //long cuit = (rs.getLong("cuit"));
                 //System.out.println("nombre " + nombre); //borrar print, no se hace en un metodo
@@ -112,6 +124,10 @@ public class DAOGestion implements IDAO<Gestion> {
                 gestion.setEntradas(entradas);
                 gestion.setSalidas(salidas);
                 gestion.setLiquidacionExpensas(liquidacionExpensas);
+                gestion.setExpensasOrdinarias(expensasOrdinarias);
+                gestion.setExpensasExtraordinarias(expensasExtraOrdinarias);
+                gestion.setSueldoEmpleado(sueldoEmpleado);
+                gestion.setGastosMantenimiento(gastosMantenimiento);
             }
 
         }

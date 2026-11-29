@@ -5,6 +5,10 @@ public class Gestion {
     private int idEdificio;
     private float entradas;
     private float salidas;
+    private float expensasOrdinarias;
+    private float expensasExtraordinarias;
+    private float sueldoEmpleado;
+    private float gastosMantenimiento;
     private float liquidacionExpensas;
     public Gestion(){
 
@@ -40,6 +44,38 @@ public class Gestion {
 
     public float getSalidas() {
         return salidas;
+    }
+
+    public void setExpensasOrdinarias(float expensasOrdinarias) {
+        this.expensasOrdinarias = expensasOrdinarias;
+    }
+
+    public float getExpensasOrdinarias() {
+        return expensasOrdinarias;
+    }
+
+    public void setExpensasExtraordinarias(float expensasExtraordinarias) {
+        this.expensasExtraordinarias = expensasExtraordinarias;
+    }
+
+    public float getExpensasExtraordinarias() {
+        return expensasExtraordinarias;
+    }
+
+    public void setSueldoEmpleado(float sueldoEmpleado) {
+        this.sueldoEmpleado = sueldoEmpleado;
+    }
+
+    public float getSueldoEmpleado() {
+        return sueldoEmpleado;
+    }
+
+    public void setGastosMantenimiento(float gastosMantenimiento) {
+        this.gastosMantenimiento = gastosMantenimiento;
+    }
+
+    public float getGastosMantenimiento() {
+        return gastosMantenimiento;
     }
 
     public void setLiquidacionExpensas(float liquidacionExpensas) {

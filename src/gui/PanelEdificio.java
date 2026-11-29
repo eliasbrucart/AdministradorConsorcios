@@ -3,6 +3,7 @@ package gui;
 import DAO.DAOUnidad;
 import entidades.Administradora;
 import entidades.Edificio;
+import entidades.Gestion;
 import entidades.Unidad;
 import service.*;
 
@@ -317,6 +318,20 @@ public class PanelEdificio extends JPanel{
                     idEdificioEditarGestion.setText(String.valueOf(idSeleccionado));
                     idEdificioEliminarGestion.setText(String.valueOf(idSeleccionado));
 
+                    try{
+                        //int idEdificioEditarGestion = Integer.parseInt(idEdificioGestion.getText());
+                        Gestion gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
+                        editarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                    }catch(ServiceException d) {
+                        JOptionPane.showMessageDialog(
+                                PanelEdificio.this,
+                                "Error al consultar la gestion" + d.getMessage()
+                        );
+                    }
+
                     //panelUnidades.actualizarPanelMostrarUnidades();
                 }
             }
@@ -396,8 +411,8 @@ public class PanelEdificio extends JPanel{
                     int idEdificioAgregarGestion = Integer.parseInt(idEdificioGestion.getText());
                     float expensasOrdinariasAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
                     float expensasExtraordinariasAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
-                    float sueldoEmpleadoAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
-                    float gastosMantenimientoAgregarGestion = Float.parseFloat(expensasOrdinarias.getText());
+                    float sueldoEmpleadoAgregarGestion = Float.parseFloat(sueldoEmpleado.getText());
+                    float gastosMantenimientoAgregarGestion = Float.parseFloat(gastosMantenimiento.getText());
 
                     Object[] data = new Object[5];
                     data[0] = idEdificioAgregarGestion;
@@ -428,6 +443,34 @@ public class PanelEdificio extends JPanel{
                         JOptionPane.OK_CANCEL_OPTION,
                         JOptionPane.PLAIN_MESSAGE
                 );
+
+                if(opcion == JOptionPane.OK_OPTION){
+                    int idEdificioGestion = Integer.parseInt(idEdificioEditarGestion.getText());
+                    float expensasOrdinarias = Float.parseFloat(editarExpensasOrdinarias.getText());
+                    float expensasExtraOrdinarias = Float.parseFloat(editarExpensasExtraordinarias.getText());
+                    float sueldoEmpleado = Float.parseFloat(editarSueldoEmpleado.getText());
+                    float gastosMantenimiento = Float.parseFloat(editarGastosMantenimiento.getText());
+
+                    Object[] data = new Object[5];
+                    data[0] = idEdificioGestion;
+                    data[1] = expensasOrdinarias;
+                    data[2] = expensasExtraOrdinarias;
+                    data[3] = sueldoEmpleado;
+                    data[4] = gastosMantenimiento;
+
+                    try {
+                        serviceGestion.modificarGestion(data);
+                        JOptionPane.showMessageDialog(
+                                PanelEdificio.this,
+                                "Gestion editada con exito!"
+                        );
+                    } catch (ServiceException d) {
+                        JOptionPane.showMessageDialog(
+                                PanelEdificio.this,
+                                "Error al editar la gestion" + d.getMessage()
+                        );
+                    }
+                }
             }
         });
 
