@@ -19,7 +19,13 @@ public class PanelAdministradora extends JPanel {
     private JButton btnEditarAdministradora;
     private JButton btnEliminarAdministradora;
 
+    private Administradora administradoraConsultada;
     private ServiceAdministradora serviceAdministradora;
+
+    private JPanel panelLabels;
+    private JLabel nombreAdministradora;
+    private JLabel direccionAdministradora;
+    private JLabel telefonoAdministradora;
 
     private JPanel panelAgregar;
     private JTextField nombreAdministradoraAgregar = new JTextField(10);
@@ -44,11 +50,12 @@ public class PanelAdministradora extends JPanel {
 
     public PanelAdministradora(PanelEdificio panelEdificio){
         this.panelEdificio = panelEdificio;
+
         serviceAdministradora = new ServiceAdministradora();
-        Administradora administradoraConsultada = new Administradora();
-        JLabel nombreAdministradora = new JLabel();
-        JLabel direccionAdministradora = new JLabel();
-        JLabel telefonoAdministradora = new JLabel();
+        administradoraConsultada = new Administradora();
+        nombreAdministradora = new JLabel();
+        direccionAdministradora = new JLabel();
+        telefonoAdministradora = new JLabel();
         try{
             administradoraConsultada = serviceAdministradora.consultarAdministradora();
             //nombreAdministradora.setText(administradoraConsultada.getNombre());
@@ -68,7 +75,7 @@ public class PanelAdministradora extends JPanel {
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        JPanel panelLabels = new JPanel();
+        panelLabels = new JPanel();
         panelLabels.setLayout(new BoxLayout(panelLabels, BoxLayout.X_AXIS));
         panelLabels.add(nombreAdministradora);
         panelLabels.add(Box.createHorizontalStrut(10));
@@ -171,6 +178,8 @@ public class PanelAdministradora extends JPanel {
         }
     }
 
+
+
     public void actionBtnAgregarAdministradora(){
         btnAgregarAdministradora.addActionListener(new ActionListener() {
             @Override
@@ -201,6 +210,7 @@ public class PanelAdministradora extends JPanel {
                                 panelEdificio,
                                 "Administradora agregada con exito!"
                         );
+
                     } catch (ServiceException d) {
                         JOptionPane.showMessageDialog(
                                 panelEdificio,
@@ -208,6 +218,10 @@ public class PanelAdministradora extends JPanel {
                         );
                     }
                 }
+
+                actualizarPanelAdministradora(panelEdificio);
+                actualizarPanelEliminar(panelEdificio);
+                actualizarPanelEditar(panelEdificio);
             }
         });
     }
@@ -225,18 +239,18 @@ public class PanelAdministradora extends JPanel {
                 );
 
                 if(opcion == JOptionPane.OK_OPTION){
-                    int idAdministradora = Integer.parseInt(idAdministradoraEditar.getText());
-                    String nombreAdministradora = nombreAdministradoraEditar.getText();
-                    String direccionAdministradora = direccionAdministradoraEditar.getText();
-                    long telefonoAdministradora = Long.parseLong(telefonoAdministradoraEditar.getText());
-                    long cuitAdministradora = Long.parseLong(cuitAdministradoraEditar.getText());
+                    int idAdministradoraNuevo = Integer.parseInt(idAdministradoraEditar.getText());
+                    String nombreAdministradoraNuevo = nombreAdministradoraEditar.getText();
+                    String direccionAdministradoraNuevo = direccionAdministradoraEditar.getText();
+                    long telefonoAdministradoraNuevo = Long.parseLong(telefonoAdministradoraEditar.getText());
+                    long cuitAdministradoraNuevo = Long.parseLong(cuitAdministradoraEditar.getText());
 
                     Object[] data = new Object[5];
-                    data[0] = idAdministradora;
-                    data[1] = nombreAdministradora;
-                    data[2] = direccionAdministradora;
-                    data[3] = telefonoAdministradora;
-                    data[4] = cuitAdministradora;
+                    data[0] = idAdministradoraNuevo;
+                    data[1] = nombreAdministradoraNuevo;
+                    data[2] = direccionAdministradoraNuevo;
+                    data[3] = telefonoAdministradoraNuevo;
+                    data[4] = cuitAdministradoraNuevo;
 
                     try{
                         serviceAdministradora.modificarAdministradora(data);
@@ -244,6 +258,7 @@ public class PanelAdministradora extends JPanel {
                                 panelEdificio,
                                 "Administradora editada con exito!"
                         );
+
                         //nombreAdministradora.setText(administradoraConsultada.getNombre());
                     }catch(ServiceException d){
                         JOptionPane.showMessageDialog(
@@ -251,6 +266,9 @@ public class PanelAdministradora extends JPanel {
                                 "Error al modificar la administradora " + d.getMessage()
                         );
                     }
+
+                    actualizarPanelAdministradora(panelEdificio);
+                    actualizarPanelEliminar(panelEdificio);
                 }
             }
         });
@@ -277,14 +295,71 @@ public class PanelAdministradora extends JPanel {
                                 panelEdificio,
                                 "Administradora eliminada con exito!"
                         );
+
                     } catch (ServiceException d) {
                         JOptionPane.showMessageDialog(
                                 panelEdificio,
                                 "Error al eliminar la administradora" + d.getMessage()
                         );
                     }
+
+                    actualizarPanelAdministradora(panelEdificio);
+                    actualizarPanelEditar(panelEdificio);
                 }
             }
         });
+    }
+
+    private void actualizarPanelAdministradora(JPanel panelEdificio) {
+        try {
+            administradoraConsultada = serviceAdministradora.consultarAdministradora();
+            //nombreAdministradora.setText(administradoraConsultada.getNombre());
+            nombreAdministradora.setText("Nombre: " + administradoraConsultada.getNombre());
+            direccionAdministradora.setText("Direccion: " + administradoraConsultada.getDireccion());
+            telefonoAdministradora.setText("Telefono: " + administradoraConsultada.getTelefono());
+        } catch (ServiceException d) {
+            JOptionPane.showMessageDialog(
+                    panelEdificio,
+                    "Error al consultar la administradora " + d.getMessage()
+            );
+        }
+    }
+
+    private void actualizarPanelEliminar(JPanel panelEdificio){
+        try{
+            Administradora administradoraConsultada = new Administradora();
+            administradoraConsultada = serviceAdministradora.consultarAdministradora();
+
+            idAdministradoraEliminar.setText(String.valueOf(administradoraConsultada.getId()));
+            nombreAdministradoraEliminar.setText(administradoraConsultada.getNombre());
+            direccionAdministradoraEliminar.setText(administradoraConsultada.getDireccion());
+            telefonoAdministradoraEliminar.setText(String.valueOf(administradoraConsultada.getTelefono()));
+            cuitAdministradoraEliminar.setText(String.valueOf(administradoraConsultada.getCuit()));
+            //nombreAdministradora.setText(administradoraConsultada.getNombre());
+        }catch(ServiceException d){
+            JOptionPane.showMessageDialog(
+                    panelEdificio,
+                    "Error al consultar la administradora " + d.getMessage()
+            );
+        }
+    }
+
+    private void actualizarPanelEditar(JPanel panelEdificio){
+        try{
+            Administradora administradoraConsultada = new Administradora();
+            administradoraConsultada = serviceAdministradora.consultarAdministradora();
+
+            idAdministradoraEditar.setText(String.valueOf(administradoraConsultada.getId()));
+            nombreAdministradoraEditar.setText(administradoraConsultada.getNombre());
+            direccionAdministradoraEditar.setText(administradoraConsultada.getDireccion());
+            telefonoAdministradoraEditar.setText(String.valueOf(administradoraConsultada.getTelefono()));
+            cuitAdministradoraEditar.setText(String.valueOf(administradoraConsultada.getCuit()));
+            //nombreAdministradora.setText(administradoraConsultada.getNombre());
+        }catch(ServiceException d){
+            JOptionPane.showMessageDialog(
+                    panelEdificio,
+                    "Error al consultar la administradora " + d.getMessage()
+            );
+        }
     }
 }
