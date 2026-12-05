@@ -7,6 +7,8 @@ import entidades.Gestion;
 import entidades.Unidad;
 import service.*;
 
+import gui.PanelGestion;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -75,21 +77,21 @@ public class PanelEdificio extends JPanel{
         JButton btnEditar = new JButton("Editar");
         JButton btnEliminar = new JButton("Eliminar");
         JButton btnAgregar = new JButton("Agregar");
-        JButton btnGestionar = new JButton("Agregar Gestionar");
-        JButton btnEditarGestion = new JButton("Editar Gestion");
-        JButton btnElimiarGestion = new JButton("Eliminar Gestion");
+        //JButton btnGestionar = new JButton("Agregar Gestion");
+        //JButton btnEditarGestion = new JButton("Editar Gestion");
+        //JButton btnElimiarGestion = new JButton("Eliminar Gestion");
         btnEditar.setVisible(false); // Oculto por defecto
         btnEliminar.setVisible(false);
         btnAgregar.setVisible(true);
-        btnGestionar.setVisible(false);
-        btnElimiarGestion.setVisible(false);
-        btnEditarGestion.setVisible(false);
+        //btnGestionar.setVisible(false);
+        //btnElimiarGestion.setVisible(false);
+        //btnEditarGestion.setVisible(false);
         panelAcciones.add(btnEditar);
         panelAcciones.add(btnEliminar);
         panelAcciones.add(btnAgregar);
-        panelAcciones.add(btnGestionar);
-        panelAcciones.add(btnEditarGestion);
-        panelAcciones.add(btnElimiarGestion);
+        //panelAcciones.add(btnGestionar);
+        //panelAcciones.add(btnEditarGestion);
+        //panelAcciones.add(btnElimiarGestion);
 
         PanelUnidades panelUnidades = new PanelUnidades(this);
         panelUnidades.armarPanelEditar();
@@ -101,6 +103,11 @@ public class PanelEdificio extends JPanel{
         panelAdministradora.armarPanelAgregar();
         panelAdministradora.armarPanelEditar();
         panelAdministradora.armarPanelEliminar();
+
+        PanelGestion panelGestion = new PanelGestion(this);
+        panelGestion.armarPanelAgregarGestion();
+        panelGestion.armarPanelEditarGestion();
+        panelGestion.armarPanelEliminarGestion();
 
         //Creamos los componentes del formulario agregar
         JTextField txtNombre = new JTextField(10);
@@ -214,7 +221,7 @@ public class PanelEdificio extends JPanel{
         liquidacionExpensasEliminar.setEditable(false);
         fechaLiquidacionExpensasEliminar.setEditable(false);
 
-        JPanel gestionarEdificio = new JPanel(new GridLayout(10, 10,8,8));
+        /*JPanel gestionarEdificio = new JPanel(new GridLayout(10, 10,8,8));
         JTextField idEdificioGestion = new JTextField(10);
         idEdificioGestion.setEditable(false);
         JTextField expensasOrdinarias = new JTextField(10);
@@ -274,7 +281,7 @@ public class PanelEdificio extends JPanel{
         eliminarGestionPanel.add(new JLabel("Sueldo empleado (Salidas): "));
         eliminarGestionPanel.add(eliminarSueldoEmpleado);
         eliminarGestionPanel.add(new JLabel("Gastos mantenimiento (Salidas): "));
-        eliminarGestionPanel.add(eliminarGastosMantenimiento);
+        eliminarGestionPanel.add(eliminarGastosMantenimiento);*/
 
         //selección de la tabla
         tabla.getSelectionModel().addListSelectionListener(e -> {
@@ -300,15 +307,19 @@ public class PanelEdificio extends JPanel{
                     // Ocultar si no hay selección
                     btnEditar.setVisible(tabla.getSelectedRow() != -1); // Mostrar botón
                     btnEliminar.setVisible(tabla.getSelectedRow() != -1);
-                    btnGestionar.setVisible(tabla.getSelectedRow() != -1);
-                    btnEditarGestion.setVisible(tabla.getSelectedRow() != -1);
-                    btnElimiarGestion.setVisible(tabla.getSelectedRow() != -1);
+                    //btnGestionar.setVisible(tabla.getSelectedRow() != -1);
+                    //btnEditarGestion.setVisible(tabla.getSelectedRow() != -1);
+                    //btnElimiarGestion.setVisible(tabla.getSelectedRow() != -1);
 
                     panelUnidades.getBtnMostrarUnidades().setVisible(tabla.getSelectedRow() != -1);
                     panelUnidades.getBtnAgregarUnidades().setVisible(tabla.getSelectedRow() != -1);
                     panelUnidades.getBtnEditarUnidades().setVisible(tabla.getSelectedRow() != -1);
                     panelUnidades.getBtnEliminarUnidades().setVisible(tabla.getSelectedRow() != -1);
                     //panelUnidades.getBtnAgregarUnidades().setVisible(tabla.getSelectedRow() != -1);
+
+                    panelGestion.getBtnGestionar().setVisible(tabla.getSelectedRow() != -1);
+                    panelGestion.getBtnEditarGestion().setVisible(tabla.getSelectedRow() != -1);
+                    panelGestion.getBtnElimiarGestion().setVisible(tabla.getSelectedRow() != -1);
 
                     // Revalidar y repintar el panel de acciones
                     panelAcciones.revalidate();
@@ -326,14 +337,23 @@ public class PanelEdificio extends JPanel{
                         throw new RuntimeException(d);
                     }
 
-                    idEdificioGestion.setText(String.valueOf(idSeleccionado));
-                    idEdificioEditarGestion.setText(String.valueOf(idSeleccionado));
-                    idEdificioEliminarGestion.setText(String.valueOf(idSeleccionado));
+                    panelGestion.getIdEdificioGestion().setText(String.valueOf(idSeleccionado));
+                    panelGestion.getIdEdificioEditarGestion().setText(String.valueOf(idSeleccionado));
+                    panelGestion.getIdEdificioEliminarGestion().setText(String.valueOf(idSeleccionado));
 
-                    editarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
-                    editarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
-                    editarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
-                    editarGastosMantenimiento.setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+                    //idEdificioGestion.setText(String.valueOf(idSeleccionado));
+                    //idEdificioEditarGestion.setText(String.valueOf(idSeleccionado));
+                    //idEdificioEliminarGestion.setText(String.valueOf(idSeleccionado));
+
+                    panelGestion.getEditarExpensasOrdinarias().setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
+                    panelGestion.getEditarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
+                    panelGestion.getEditarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
+                    panelGestion.getEditarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+
+                    //editarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
+                    //editarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
+                    //editarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
+                    //editarGastosMantenimiento.setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
 
                     /*try{
                         //int idEdificioEditarGestion = Integer.parseInt(idEdificioGestion.getText());
@@ -349,10 +369,15 @@ public class PanelEdificio extends JPanel{
                         );
                     }*/
 
-                    eliminarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
-                    eliminarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
-                    eliminarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
-                    eliminarGastosMantenimiento.setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+                    panelGestion.getEliminarExpensasOrdinarias().setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
+                    panelGestion.getEliminarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
+                    panelGestion.getEliminarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
+                    panelGestion.getEliminarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+
+                    //eliminarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
+                    //eliminarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
+                    //eliminarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
+                    //eliminarGastosMantenimiento.setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
 
                     /*try{
                         //int idEdificioEditarGestion = Integer.parseInt(idEdificioGestion.getText());
@@ -387,6 +412,9 @@ public class PanelEdificio extends JPanel{
         panelAdministradora.actionBtnEditarAdministradora();
         panelAdministradora.actionBtnEliminarAdministradora();
 
+        panelGestion.actionBtnGestionar(edificio);
+        panelGestion.actionBtnEditarGestion();
+        panelGestion.actionBtnEliminarGestion(edificio, idSeleccionado);
 
         /*btnEditarGestion.addActionListener(new ActionListener() {
             @Override
@@ -432,7 +460,7 @@ public class PanelEdificio extends JPanel{
             }
         });*/
 
-        btnGestionar.addActionListener(new ActionListener() {
+        /*btnGestionar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int opcion = JOptionPane.showConfirmDialog(
@@ -531,12 +559,12 @@ public class PanelEdificio extends JPanel{
                             PanelEdificio.this,
                             "Error al consultar la gestion" + d.getMessage()
                     );
-                }*/
+                }
 
             }
-        });
+        });*/
 
-        btnEditarGestion.addActionListener(new ActionListener() {
+        /*btnEditarGestion.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int opcion = JOptionPane.showConfirmDialog(
@@ -592,7 +620,7 @@ public class PanelEdificio extends JPanel{
                     );
                 }*/
 
-                if(opcion == JOptionPane.OK_OPTION){
+                /*if(opcion == JOptionPane.OK_OPTION){
                     int idEdificioGestionEditar = Integer.parseInt(idEdificioEditarGestion.getText());
                     float expensasOrdinariasEditarGestion = Float.parseFloat(editarExpensasOrdinarias.getText());
                     float expensasExtraOrdinariasEditarGestion = Float.parseFloat(editarExpensasExtraordinarias.getText());
@@ -634,7 +662,7 @@ public class PanelEdificio extends JPanel{
                             PanelEdificio.this,
                             "Error en volver a consultar la gestion" + d.getMessage()
                     );
-                }
+                }*/
 
                 //edificio = serviceEdificio.consultarEdificio(idSeleccionado);
 
@@ -650,11 +678,11 @@ public class PanelEdificio extends JPanel{
                             PanelEdificio.this,
                             "Error al consultar la gestion" + d.getMessage()
                     );
-                }*/
+                }
             }
-        });
+        });*/
 
-        btnElimiarGestion.addActionListener(new ActionListener() {
+        /*btnElimiarGestion.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int opcion = JOptionPane.showConfirmDialog(
@@ -767,9 +795,9 @@ public class PanelEdificio extends JPanel{
                             PanelEdificio.this,
                             "Error al consultar la gestion" + d.getMessage()
                     );
-                }*/
+                }
             }
-        });
+        });*/
 
         btnAgregar.addActionListener(new ActionListener() {
             @Override
@@ -963,6 +991,7 @@ public class PanelEdificio extends JPanel{
         add(panelAcciones, BorderLayout.SOUTH);
         add(panelAdministradora, BorderLayout.NORTH);
         add(panelUnidades, BorderLayout.WEST);
+        add(panelGestion, BorderLayout.EAST);
     }
 
     public void recargarDatosTabla(ServiceEdificio serviceEdificio, JTable tabla) {
