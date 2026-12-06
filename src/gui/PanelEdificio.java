@@ -47,6 +47,7 @@ public class PanelEdificio extends JPanel{
         //ArrayList<Edificio> edificiosConsultados = new ArrayList<>();
         try{
             administradora.setEdificios(serviceAdministradora.consultarAdministradora().getEdificios());
+            //Gestion gestion = serviceGestion.consultarGestion(idSeleccionado);
             //edificiosConsultados = serviceEdificio.consultarTodo();
         } catch (ServiceException e) {
             JOptionPane.showMessageDialog(
@@ -63,6 +64,16 @@ public class PanelEdificio extends JPanel{
             datos[i][1] = edificio.getNombre();
             datos[i][2] = edificio.getDireccion();
         }
+
+        /*for(int i = 0; i < administradora.getEdificios().size(); i++){
+            try{
+                Gestion gestion = new Gestion();
+                gestion = serviceGestion.consultarGestion(administradora.getEdificios().get(i).getId());
+                administradora.getEdificios().get(i).setGestion(gestion);
+            }catch (ServiceException e){
+                //
+            }
+        }*/
 
         DefaultTableModel modelo = new DefaultTableModel(datos, columnas) {
             @Override
@@ -349,7 +360,6 @@ public class PanelEdificio extends JPanel{
                     panelGestion.getEditarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
                     panelGestion.getEditarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
                     panelGestion.getEditarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
-
                     //editarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
                     //editarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
                     //editarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
@@ -986,12 +996,16 @@ public class PanelEdificio extends JPanel{
             }
         });
 
+        JPanel panelSur = new JPanel();
+        panelSur.add(panelAcciones);
+        panelSur.add(panelGestion);
+
         //Agregar los componentes directamente
         add(scrollPane, BorderLayout.CENTER);
-        add(panelAcciones, BorderLayout.SOUTH);
+        add(panelSur, BorderLayout.SOUTH);
         add(panelAdministradora, BorderLayout.NORTH);
         add(panelUnidades, BorderLayout.WEST);
-        add(panelGestion, BorderLayout.EAST);
+        //add(panelGestion, BorderLayout.SOUTH);
     }
 
     public void recargarDatosTabla(ServiceEdificio serviceEdificio, JTable tabla) {

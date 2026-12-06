@@ -245,13 +245,14 @@ public class PanelUnidades extends JPanel {
             //ArrayList<Unidad> unidadesConsultadas = new ArrayList<>();
             try {
                 //unidadesConsultadas = serviceUnidad.consultarTodoPorID(idEdificioConsultado);
-                String[] columnas = {"Identificador", "Nombre", "Ocupante"};
-                Object[][] datos = new Object[edificioConsultado.getUnidades().size()][3];
+                String[] columnas = {"Identificador", "Nombre", "Ocupante", "Expensas"};
+                Object[][] datos = new Object[edificioConsultado.getUnidades().size()][4];
                 for(int i = 0; i < edificioConsultado.getUnidades().size(); i++) {
                     Unidad unidad = edificioConsultado.getUnidades().get(i);
                     datos[i][0] = unidad.getId();
                     datos[i][1] = unidad.getNombre();
                     datos[i][2] = unidad.getOcupante();
+                    datos[i][3] = unidad.getExpensas();
                 }
                 DefaultTableModel modelo = new DefaultTableModel(datos, columnas) {
                     @Override
@@ -285,7 +286,7 @@ public class PanelUnidades extends JPanel {
         ArrayList<Unidad> lista = edificioConsultado.getUnidades();
 
         for (Unidad ed : lista) {
-            modelo.addRow(new Object[]{ed.getId(), ed.getNombre(), ed.getOcupante()});
+            modelo.addRow(new Object[]{ed.getId(), ed.getNombre(), ed.getOcupante(), ed.getExpensas()});
         }
 
         if (tabla == null) {
@@ -304,7 +305,7 @@ public class PanelUnidades extends JPanel {
         //ArrayList<Unidad> lista = serviceUnidad.consultarUnidadesPorIDEdificio(idSeleccionado);
 
         for (Unidad ed : unidades) {
-            modelo.addRow(new Object[]{ed.getId(), ed.getNombre(), ed.getOcupante()});
+            modelo.addRow(new Object[]{ed.getId(), ed.getNombre(), ed.getOcupante(), ed.getExpensas()});
         }
 
         if (tabla == null) {
@@ -323,7 +324,7 @@ public class PanelUnidades extends JPanel {
         ArrayList<Unidad> lista = serviceUnidad.consultarUnidadesPorIDEdificio(id);
 
         for (Unidad ed : lista) {
-            modelo.addRow(new Object[]{ed.getId(), ed.getNombre(), ed.getOcupante()});
+            modelo.addRow(new Object[]{ed.getId(), ed.getNombre(), ed.getOcupante(), ed.getExpensas()});
         }
 
         if (tabla == null) {

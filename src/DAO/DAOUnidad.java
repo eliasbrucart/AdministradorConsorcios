@@ -175,6 +175,7 @@ public class DAOUnidad implements IDAO<Unidad>{
                 unidad.setMetrosCuadrados(rs.getInt("metros"));
                 unidad.setUbicacion(rs.getInt("ubicacion"));
                 unidad.setPorcentaje(rs.getInt("porcentaje"));
+                unidad.setExpensas(rs.getInt("expensas"));
                 unidades.add(unidad);
             }
         }catch (ClassNotFoundException | SQLException e){
@@ -207,6 +208,7 @@ public class DAOUnidad implements IDAO<Unidad>{
                 unidad.setMetrosCuadrados(rs.getInt("metros"));
                 unidad.setUbicacion(rs.getInt("ubicacion"));
                 unidad.setPorcentaje(rs.getInt("porcentaje"));
+                unidad.setExpensas(rs.getInt("expensas"));
                 unidades.add(unidad);
             }
         }catch (ClassNotFoundException | SQLException e){
@@ -238,6 +240,7 @@ public class DAOUnidad implements IDAO<Unidad>{
                 unidad.setMetrosCuadrados(rs.getInt("metros"));
                 unidad.setUbicacion(rs.getInt("ubicacion"));
                 unidad.setPorcentaje(rs.getInt("porcentaje"));
+                unidad.setExpensas(rs.getInt("expensas"));
                 unidades.add(unidad);
             }
         }catch (ClassNotFoundException | SQLException e){

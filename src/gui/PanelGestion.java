@@ -250,7 +250,6 @@ public class PanelGestion extends JPanel {
                     eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
                     eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
                 }
-
             }
         });
     }
@@ -266,6 +265,7 @@ public class PanelGestion extends JPanel {
                         JOptionPane.OK_CANCEL_OPTION,
                         JOptionPane.PLAIN_MESSAGE
                 );
+
 
                 if(opcion == JOptionPane.OK_OPTION){
                     int idEdificioGestionEditar = Integer.parseInt(idEdificioEditarGestion.getText());
