@@ -510,7 +510,7 @@ public class PanelUnidades extends JPanel {
         });
     }
 
-    public void actionBtnEditarUnidades(){
+    public void actionBtnEditarUnidades(int idEdificio){
         btnEditarUnidades.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -536,7 +536,7 @@ public class PanelUnidades extends JPanel {
                     int ubicacionEditarUnidad = Integer.parseInt(ubicacionUnidadEditar.getText());
                     int porcentajeEditarUnidad = Integer.parseInt(porcentajeUnidadEditar.getText());
 
-                    Object[] data = new Object[7];
+                    Object[] data = new Object[8];
                     data[0] = idEditarUnidad;
                     data[1] = nombreEditarUnidad;
                     data[2] = ocupanteEditarUnidad;
@@ -544,6 +544,7 @@ public class PanelUnidades extends JPanel {
                     data[4] = metrosEditarUnidad;
                     data[5] = ubicacionEditarUnidad;
                     data[6] = porcentajeEditarUnidad;
+                    data[7] = idEdificio;
 
                     try {
                         serviceUnidad.modificarUnidad(data);

@@ -416,7 +416,7 @@ public class PanelEdificio extends JPanel{
 
         panelUnidades.actionBtnAgregarUnidad(idSeleccionado);
         panelUnidades.actionBtnMostrarUnidades(idSeleccionado);
-        panelUnidades.actionBtnEditarUnidades();
+        panelUnidades.actionBtnEditarUnidades(idSeleccionado);
         panelUnidades.actionBtnEliminarUnidad();
         panelUnidades.actionBtnBuscarUnidadEditar();
         panelUnidades.actionBtnBuscarUnidadEliminar();

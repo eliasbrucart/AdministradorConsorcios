@@ -153,6 +153,45 @@ public class DAOUnidad implements IDAO<Unidad>{
         return unidad;
     }
 
+    public Unidad consultarPorIDEdificio(int id) throws DaoException{
+        Connection connection=null;
+        PreparedStatement preparedStatement=null;
+        //Edificio edificio=null;
+        Unidad unidad=new Unidad();
+        try {
+            Class.forName(DB_JDBC_DRIVER);
+            System.out.println("no hay driver"); //quitar luego
+            connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            System.out.println("se conecto"); //quitar luego
+            preparedStatement = connection.prepareStatement("SELECT * FROM UNIDAD WHERE id_edificio=?");
+
+            preparedStatement.setInt(1,id);
+            ResultSet rs=preparedStatement.executeQuery();
+            if (rs.next()) {
+                int idUnidad = Integer.parseInt((rs.getString("id")));
+                String nombre=(rs.getString("nombre"));
+                String ocupante=(rs.getString("ocupante"));
+                int ambientes = (rs.getInt("ambientes"));
+                int metros = (rs.getInt("metros"));
+                int ubicacion = (rs.getInt("ubicacion"));
+                int porcentaje = (rs.getInt("porcentaje"));
+                //String fechaLiquidacionExpensas = (rs.getString("fecha_liquidacion_expensas"));
+                unidad.setId(idUnidad);
+                unidad.setNombre(nombre);
+                unidad.setOcupante(ocupante);
+                unidad.setAmbientes(ambientes);
+                unidad.setMetrosCuadrados(metros);
+                unidad.setUbicacion(ubicacion);
+                unidad.setPorcentaje(porcentaje);
+            }
+
+        }
+        catch (ClassNotFoundException | SQLException e){
+            throw new DaoException("Error en consultar la unidad");
+        }
+        return unidad;
+    }
+
     public ArrayList<Unidad> consultarTodoPorID() throws DaoException{
         Connection connection=null;
         PreparedStatement preparedStatement=null;
@@ -283,6 +322,27 @@ public class DAOUnidad implements IDAO<Unidad>{
     }
 
     public void actualizarExpensas(int id, int expensas)throws DaoException{
+        Connection connection=null;
+        PreparedStatement preparedStatement=null;
+        ArrayList<Unidad> unidades = new ArrayList<>();
+
+        try{
+            Class.forName(DB_JDBC_DRIVER);
+            System.out.println("no hay driver"); //quitar luego
+            connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+            System.out.println("se conecto"); //quitar luego
+            preparedStatement = connection.prepareStatement("UPDATE UNIDAD SET EXPENSAS = ? WHERE id = ?");
+            preparedStatement.setInt(1,expensas);
+            preparedStatement.setInt(2,id);
+
+            preparedStatement.executeUpdate();
+
+        }catch (ClassNotFoundException | SQLException e){
+            throw new DaoException("Error en consultar todas las unidades");
+        }
+    }
+
+    public void actualizarExpensasIdEdificio(int id, int expensas)throws DaoException{
         Connection connection=null;
         PreparedStatement preparedStatement=null;
         ArrayList<Unidad> unidades = new ArrayList<>();

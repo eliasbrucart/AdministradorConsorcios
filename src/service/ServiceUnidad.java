@@ -25,6 +25,16 @@ public class ServiceUnidad {
         }
     }
 
+    public Unidad consultarUnidadPorIDEdificio(int id) throws ServiceException{
+        Unidad unidad = null;
+        try{
+            unidad = daoUnidad.consultarPorIDEdificio(id);
+            return unidad;
+        } catch (DaoException e){
+            throw new ServiceException(e.getMessage());
+        }
+    }
+
     public void insertarUnidad(Unidad elemento) throws ServiceException{
         try{
             daoUnidad.agregar(elemento);
@@ -44,6 +54,7 @@ public class ServiceUnidad {
             unidad.setPorcentaje((int)data[5]);
             unidad.setIdEdificio((int)data[6]);
             daoUnidad.agregar(unidad);
+            calcularExpensasPorUnidadIDEdificio((int)data[6]);
             //daoEdificio.agregar(edificio);
         }catch (DaoException e){
             throw new ServiceException(e.getMessage());
@@ -60,7 +71,9 @@ public class ServiceUnidad {
             unidad.setMetrosCuadrados((int)data[4]);
             unidad.setUbicacion((int)data[5]);
             unidad.setPorcentaje((int)data[6]);
+            unidad.setIdEdificio((int)data[7]);
             daoUnidad.modificar(unidad);
+            calcularExpensasPorUnidad((int) data[0]);
         }catch (DaoException e){
             throw new ServiceException(e.getMessage());
         }
@@ -113,6 +126,8 @@ public class ServiceUnidad {
             int ambientes = 0;
             if(unidad.getPorcentaje() > 30){
                 porcentajeUnidad += 30000;
+            }else if(unidad.getPorcentaje() <= 30){
+                porcentajeUnidad += 20000;
             }
             //porcentajeUnidad += unidades.get(i).getPorcentaje();
             if(unidad.getUbicacion() == 1){
@@ -127,6 +142,38 @@ public class ServiceUnidad {
             }
             int expensaFinal = porcentajeUnidad + ubicacionUnidad + ambientes;
             daoUnidad.actualizarExpensas(id, expensaFinal);
+            //return expensaFinal;
+        }catch(DaoException e){
+            throw new ServiceException("Error al consultar todas las unidades del edificio: " + id + " error: " + e);
+        }
+
+    }
+
+    public void calcularExpensasPorUnidadIDEdificio(int id) throws ServiceException{
+        try{
+            //System.out.println("llego a calcular expensas por unidad!");
+            Unidad unidad = consultarUnidadPorIDEdificio(id);
+            int porcentajeUnidad = 0;
+            int ubicacionUnidad = 0;
+            int ambientes = 0;
+            if(unidad.getPorcentaje() > 30){
+                porcentajeUnidad += 30000;
+            }else if(unidad.getPorcentaje() <= 30){
+                porcentajeUnidad += 20000;
+            }
+            //porcentajeUnidad += unidades.get(i).getPorcentaje();
+            if(unidad.getUbicacion() == 1){
+                ubicacionUnidad += 10000;
+            } else if(unidad.getUbicacion() == 2){
+                ubicacionUnidad += 20000;
+            }
+            if(unidad.getAmbientes() >= 2){
+                ambientes += 10000;
+            }else if(unidad.getAmbientes() < 2){
+                ambientes += 5000;
+            }
+            int expensaFinal = porcentajeUnidad + ubicacionUnidad + ambientes;
+            daoUnidad.actualizarExpensasIdEdificio(id, expensaFinal);
             //return expensaFinal;
         }catch(DaoException e){
             throw new ServiceException("Error al consultar todas las unidades del edificio: " + id + " error: " + e);
