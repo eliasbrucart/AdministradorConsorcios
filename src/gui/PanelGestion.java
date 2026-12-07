@@ -50,6 +50,16 @@ public class PanelGestion extends JPanel {
 
     private JTextField eliminarGastosMantenimiento = new JTextField(10);
 
+    public void setIdSeleccionado(int idSeleccionado) {
+        this.idSeleccionado = idSeleccionado;
+    }
+
+    public int getIdSeleccionado() {
+        return idSeleccionado;
+    }
+
+    private int idSeleccionado = 0;
+
     public PanelGestion(PanelEdificio panelEdificio){
         this.panelEdificio = panelEdificio;
 
@@ -257,20 +267,28 @@ public class PanelGestion extends JPanel {
                         );
                     }
 
-                    Gestion gestion = edificio.getGestion();
-                    //Gestion gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
-                    editarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
-                    editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
-                    editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
-                    editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
-                    entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
-                    salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
-                    balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
+                    try{
+                        Gestion gestion = serviceGestion.consultarGestion(idSeleccionado);
 
-                    eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
-                    eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
-                    eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
-                    eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                        editarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                        entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                        salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                        balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
+
+                        eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                    }catch (ServiceException d){
+                        JOptionPane.showMessageDialog(
+                                panelEdificio,
+                                "Generando entradas, salidas y balance... Espere." + d.getMessage()
+                        );
+                    }
+                    //Gestion gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
                 }
             }
         });
@@ -339,7 +357,7 @@ public class PanelGestion extends JPanel {
         });
     }
 
-    public void actionBtnEliminarGestion(Edificio edificio, int idSeleccionado){
+    public void actionBtnEliminarGestion(Edificio edificio){
         btnElimiarGestion.addActionListener(new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e){

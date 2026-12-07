@@ -337,9 +337,13 @@ public class PanelEdificio extends JPanel{
                     panelAcciones.repaint();
 
                     panelUnidades.setIdSeleccionado(idSeleccionado);
+                    panelGestion.setIdSeleccionado(idSeleccionado);
 
                     panelUnidades.revalidate();
                     panelUnidades.repaint();
+
+                    panelGestion.revalidate();
+                    panelGestion.repaint();
 
 
                     try{
@@ -356,13 +360,37 @@ public class PanelEdificio extends JPanel{
                     //idEdificioEditarGestion.setText(String.valueOf(idSeleccionado));
                     //idEdificioEliminarGestion.setText(String.valueOf(idSeleccionado));
 
-                    panelGestion.getEditarExpensasOrdinarias().setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
-                    panelGestion.getEditarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
-                    panelGestion.getEditarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
-                    panelGestion.getEditarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
-                    panelGestion.getEntradasEdificio().setText("Entradas: " + String.valueOf(edificio.getGestion().getEntradas()));
-                    panelGestion.getSalidasEdificio().setText("Salidas: " + String.valueOf(edificio.getGestion().getSalidas()));
-                    panelGestion.getBalanceLiquidacionExpensas().setText("Balance Liquidacion Expensas: " + String.valueOf(edificio.getGestion().getLiquidacionExpensas()));
+
+                    try{
+                        Gestion gestion = serviceGestion.consultarGestion(idSeleccionado);
+
+                        panelGestion.getEditarExpensasOrdinarias().setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        panelGestion.getEditarExpensasExtraordinarias().setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        panelGestion.getEditarSueldoEmpleado().setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        panelGestion.getEditarGastosMantenimiento().setText(String.valueOf(gestion.getGastosMantenimiento()));
+                        panelGestion.getEntradasEdificio().setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                        panelGestion.getSalidasEdificio().setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                        panelGestion.getBalanceLiquidacionExpensas().setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
+
+                        panelGestion.getEliminarExpensasOrdinarias().setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        panelGestion.getEliminarExpensasExtraordinarias().setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        panelGestion.getEliminarSueldoEmpleado().setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        panelGestion.getEliminarGastosMantenimiento().setText(String.valueOf(gestion.getGastosMantenimiento()));
+                    }catch (ServiceException d){
+                        JOptionPane.showMessageDialog(
+                                this,
+                                "Generando entradas, salidas y balance... Espere." + d.getMessage()
+                        );
+                    }
+
+                    //panelGestion.getEditarExpensasOrdinarias().setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
+                    //panelGestion.getEditarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
+                    //panelGestion.getEditarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
+                    //panelGestion.getEditarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+                    //panelGestion.getEntradasEdificio().setText("Entradas: " + String.valueOf(edificio.getGestion().getEntradas()));
+                    //panelGestion.getSalidasEdificio().setText("Salidas: " + String.valueOf(edificio.getGestion().getSalidas()));
+                    //panelGestion.getBalanceLiquidacionExpensas().setText("Balance Liquidacion Expensas: " + String.valueOf(edificio.getGestion().getLiquidacionExpensas()));
+
                     //editarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
                     //editarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
                     //editarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
@@ -382,10 +410,10 @@ public class PanelEdificio extends JPanel{
                         );
                     }*/
 
-                    panelGestion.getEliminarExpensasOrdinarias().setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
-                    panelGestion.getEliminarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
-                    panelGestion.getEliminarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
-                    panelGestion.getEliminarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+                    //panelGestion.getEliminarExpensasOrdinarias().setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
+                    //panelGestion.getEliminarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
+                    //panelGestion.getEliminarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
+                    //panelGestion.getEliminarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
 
                     //eliminarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
                     //eliminarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
@@ -427,7 +455,7 @@ public class PanelEdificio extends JPanel{
 
         panelGestion.actionBtnGestionar(edificio);
         panelGestion.actionBtnEditarGestion(edificio);
-        panelGestion.actionBtnEliminarGestion(edificio, idSeleccionado);
+        panelGestion.actionBtnEliminarGestion(edificio);
 
         /*btnEditarGestion.addActionListener(new ActionListener() {
             @Override
