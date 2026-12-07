@@ -288,7 +288,6 @@ public class PanelGestion extends JPanel {
                         JOptionPane.PLAIN_MESSAGE
                 );
 
-
                 if(opcion == JOptionPane.OK_OPTION){
                     int idEdificioGestionEditar = Integer.parseInt(idEdificioEditarGestion.getText());
                     float expensasOrdinariasEditarGestion = Float.parseFloat(editarExpensasOrdinarias.getText());
@@ -317,24 +316,24 @@ public class PanelGestion extends JPanel {
                         );
                     }
 
-                }
+                    try{
+                        Gestion gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
+                        eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
 
-                try{
-                    Gestion gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
-                    eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
-                    eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
-                    eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
-                    eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                        entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                        salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                        balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
 
-                    entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
-                    salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
-                    balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
+                    }catch(ServiceException d){
+                        JOptionPane.showMessageDialog(
+                                panelEdificio,
+                                "Error en volver a consultar la gestion" + d.getMessage()
+                        );
+                    }
 
-                }catch(ServiceException d){
-                    JOptionPane.showMessageDialog(
-                            panelEdificio,
-                            "Error en volver a consultar la gestion" + d.getMessage()
-                    );
                 }
             }
         });
@@ -365,38 +364,40 @@ public class PanelGestion extends JPanel {
                                 "Error al eliminar la gestion" + d.getMessage()
                         );
                     }
+
+                    Gestion gestion = new Gestion();
+                    gestion.setIdEdificio(edificio.getId());
+                    gestion.setExpensasOrdinarias(edificio.getGestion().getExpensasOrdinarias());
+                    gestion.setExpensasExtraordinarias(edificio.getGestion().getExpensasExtraordinarias());
+                    gestion.setSueldoEmpleado(edificio.getGestion().getSueldoEmpleado());
+                    gestion.setGastosMantenimiento(edificio.getGestion().getGastosMantenimiento());
+
+                    try{
+                        gestion = serviceGestion.consultarGestion(idSeleccionado);
+                        editarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                        entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                        salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                        balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
+
+                        eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
+                        eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
+                        eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
+                        eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+
+                    }catch(ServiceException d){
+                        JOptionPane.showMessageDialog(
+                                panelEdificio,
+                                "Error en volver a consultar la gestion" + d.getMessage()
+                        );
+                    }
                 }
 
-                Gestion gestion = new Gestion();
-                gestion.setIdEdificio(edificio.getId());
-                gestion.setExpensasOrdinarias(edificio.getGestion().getExpensasOrdinarias());
-                gestion.setExpensasExtraordinarias(edificio.getGestion().getExpensasExtraordinarias());
-                gestion.setSueldoEmpleado(edificio.getGestion().getSueldoEmpleado());
-                gestion.setGastosMantenimiento(edificio.getGestion().getGastosMantenimiento());
                 //System.out.println("edificio actual: " + edificio.getId());
                 //System.out.println("gestion actual: " + gestion.getExpensasExtraordinarias() + " " + gestion.getExpensasExtraordinarias() + " " + gestion.getSueldoEmpleado() + " " + gestion.getGastosMantenimiento());
 
-                try{
-                    gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
-                    editarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
-                    editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
-                    editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
-                    editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
-                    entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
-                    salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
-                    balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
-
-                    eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
-                    eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
-                    eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
-                    eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
-
-                }catch(ServiceException d){
-                    JOptionPane.showMessageDialog(
-                            panelEdificio,
-                            "Error en volver a consultar la gestion" + d.getMessage()
-                    );
-                }
             }
         });
     }
