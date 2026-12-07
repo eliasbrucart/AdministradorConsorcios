@@ -360,6 +360,9 @@ public class PanelEdificio extends JPanel{
                     panelGestion.getEditarExpensasExtraordinarias().setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
                     panelGestion.getEditarSueldoEmpleado().setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
                     panelGestion.getEditarGastosMantenimiento().setText(String.valueOf(edificio.getGestion().getGastosMantenimiento()));
+                    panelGestion.getEntradasEdificio().setText("Entradas: " + String.valueOf(edificio.getGestion().getEntradas()));
+                    panelGestion.getSalidasEdificio().setText("Salidas: " + String.valueOf(edificio.getGestion().getSalidas()));
+                    panelGestion.getBalanceLiquidacionExpensas().setText("Balance Liquidacion Expensas: " + String.valueOf(edificio.getGestion().getLiquidacionExpensas()));
                     //editarExpensasOrdinarias.setText(String.valueOf(edificio.getGestion().getExpensasOrdinarias()));
                     //editarExpensasExtraordinarias.setText(String.valueOf(edificio.getGestion().getExpensasExtraordinarias()));
                     //editarSueldoEmpleado.setText(String.valueOf(edificio.getGestion().getSueldoEmpleado()));
@@ -423,7 +426,7 @@ public class PanelEdificio extends JPanel{
         panelAdministradora.actionBtnEliminarAdministradora();
 
         panelGestion.actionBtnGestionar(edificio);
-        panelGestion.actionBtnEditarGestion();
+        panelGestion.actionBtnEditarGestion(edificio);
         panelGestion.actionBtnEliminarGestion(edificio, idSeleccionado);
 
         /*btnEditarGestion.addActionListener(new ActionListener() {

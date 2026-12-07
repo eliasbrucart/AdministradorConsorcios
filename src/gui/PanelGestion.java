@@ -37,6 +37,10 @@ public class PanelGestion extends JPanel {
     private JTextField editarSueldoEmpleado = new JTextField(10);
     private JTextField editarGastosMantenimiento = new JTextField(10);
 
+    private JLabel entradasEdificio = new JLabel("Entradas: ");
+    private JLabel salidasEdificio = new JLabel("Salidas: ");
+    private JLabel balanceLiquidacionExpensas = new JLabel("Balance Liquidacion Expensas: ");
+
     private JPanel eliminarGestionPanel;
 
     private JTextField idEdificioEliminarGestion = new JTextField(10);
@@ -130,6 +134,18 @@ public class PanelGestion extends JPanel {
         return eliminarGastosMantenimiento;
     }
 
+    public JLabel getEntradasEdificio() {
+        return entradasEdificio;
+    }
+
+    public JLabel getSalidasEdificio() {
+        return salidasEdificio;
+    }
+
+    public JLabel getBalanceLiquidacionExpensas() {
+        return balanceLiquidacionExpensas;
+    }
+
     public void armarPanelAgregarGestion(){
         gestionarEdificio = new JPanel(new GridLayout(10, 10,8,8));
         //JTextField idEdificioGestion = new JTextField(10);
@@ -155,7 +171,7 @@ public class PanelGestion extends JPanel {
 
     public void armarPanelEditarGestion(){
         //editar gestionar panel
-        editarGestionPanel = new JPanel(new GridLayout(10, 10,8,8));
+        editarGestionPanel = new JPanel(new GridLayout(0, 1,0,10));
         idEdificioEditarGestion.setEditable(false);
 
         editarGestionPanel.add(new JLabel("ID Edificio: "));
@@ -168,6 +184,9 @@ public class PanelGestion extends JPanel {
         editarGestionPanel.add(editarSueldoEmpleado);
         editarGestionPanel.add(new JLabel("Gastos mantenimiento (Salidas): "));
         editarGestionPanel.add(editarGastosMantenimiento);
+        editarGestionPanel.add(entradasEdificio);
+        editarGestionPanel.add(salidasEdificio);
+        editarGestionPanel.add(balanceLiquidacionExpensas);
     }
 
     public void armarPanelEliminarGestion(){
@@ -244,6 +263,9 @@ public class PanelGestion extends JPanel {
                     editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
                     editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
                     editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                    entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                    salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                    balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
 
                     eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
                     eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
@@ -254,7 +276,7 @@ public class PanelGestion extends JPanel {
         });
     }
 
-    public void actionBtnEditarGestion(){
+    public void actionBtnEditarGestion(Edificio edificio){
         btnEditarGestion.addActionListener(new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e){
@@ -304,6 +326,10 @@ public class PanelGestion extends JPanel {
                     eliminarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
                     eliminarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
 
+                    entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                    salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                    balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
+
                 }catch(ServiceException d){
                     JOptionPane.showMessageDialog(
                             panelEdificio,
@@ -347,9 +373,8 @@ public class PanelGestion extends JPanel {
                 gestion.setExpensasExtraordinarias(edificio.getGestion().getExpensasExtraordinarias());
                 gestion.setSueldoEmpleado(edificio.getGestion().getSueldoEmpleado());
                 gestion.setGastosMantenimiento(edificio.getGestion().getGastosMantenimiento());
-                System.out.println("edificio actual: " + edificio.getId());
-                System.out.println("gestion actual: " + gestion.getExpensasExtraordinarias() + " " + gestion.getExpensasExtraordinarias() + " " + gestion.getSueldoEmpleado() + " " + gestion.getGastosMantenimiento());
-
+                //System.out.println("edificio actual: " + edificio.getId());
+                //System.out.println("gestion actual: " + gestion.getExpensasExtraordinarias() + " " + gestion.getExpensasExtraordinarias() + " " + gestion.getSueldoEmpleado() + " " + gestion.getGastosMantenimiento());
 
                 try{
                     gestion = serviceGestion.consultarGestion(Integer.parseInt(idEdificioEditarGestion.getText()));
@@ -357,6 +382,9 @@ public class PanelGestion extends JPanel {
                     editarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));
                     editarSueldoEmpleado.setText(String.valueOf(gestion.getSueldoEmpleado()));
                     editarGastosMantenimiento.setText(String.valueOf(gestion.getGastosMantenimiento()));
+                    entradasEdificio.setText("Entradas: " + String.valueOf(gestion.getEntradas()));
+                    salidasEdificio.setText("Salidas: " + String.valueOf(gestion.getSalidas()));
+                    balanceLiquidacionExpensas.setText("Balance Liquidacion Expensas: " + String.valueOf(gestion.getLiquidacionExpensas()));
 
                     eliminarExpensasOrdinarias.setText(String.valueOf(gestion.getExpensasOrdinarias()));
                     eliminarExpensasExtraordinarias.setText(String.valueOf(gestion.getExpensasExtraordinarias()));

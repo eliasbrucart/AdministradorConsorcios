@@ -19,7 +19,7 @@ public class ServiceGestion {
         Gestion gestion = null;
         try{
             gestion = daoGestion.consultar(id);
-            System.out.println("gestion id edificio: " + gestion.getIdEdificio());
+            //System.out.println("gestion id edificio: " + gestion.getIdEdificio());
             return gestion;
         } catch (DaoException e){
             throw new ServiceException(e.getMessage());
